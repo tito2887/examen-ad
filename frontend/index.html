@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gestión de países</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Gestión de países</h1>
+    <p class="estado">
+      API: <span id="api-url"></span> ·
+      <span id="estado-api" class="estado-api">comprobando...</span>
+    </p>
+  </header>
+
+  <main>
+    <div id="aviso-conexion" class="aviso aviso-error oculto" role="alert"></div>
+    <div id="aviso" class="aviso oculto" role="status"></div>
+
+    <section class="tarjeta">
+      <h2 id="titulo-form">Nuevo país</h2>
+      <form id="form-pais" novalidate>
+        <input type="hidden" id="pais-id">
+
+        <div class="campo">
+          <label for="nombre">Nombre</label>
+          <input id="nombre" type="text" maxlength="100" autocomplete="off">
+          <small class="error" id="error-nombre"></small>
+        </div>
+
+        <div class="campo">
+          <label for="codigo">Código</label>
+          <input id="codigo" type="text" maxlength="10" autocomplete="off">
+          <small class="error" id="error-codigo"></small>
+        </div>
+
+        <div class="campo">
+          <label for="capital">Capital</label>
+          <input id="capital" type="text" maxlength="100" autocomplete="off">
+          <small class="error" id="error-capital"></small>
+        </div>
+
+        <div class="botones">
+          <button type="submit" id="btn-guardar">Guardar</button>
+          <button type="button" id="btn-cancelar" class="secundario oculto">Cancelar edición</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="tarjeta">
+      <h2>Países registrados</h2>
+      <div class="tabla-caja">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nombre</th>
+              <th>Código</th>
+              <th>Capital</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-paises"></tbody>
+        </table>
+      </div>
+      <p id="vacio" class="vacio oculto">No hay países para mostrar.</p>
+    </section>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
