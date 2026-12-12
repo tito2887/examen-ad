@@ -11,6 +11,8 @@ module.exports = {
     database: process.env.DB_NAME,
   },
   pool: { min: 0, max: 5 },
+  // Si no consigue conexión en 5 segundos, falla y la API responde 503
+  acquireConnectionTimeout: 5000,
   migrations: {
     directory: './migrations',
   },

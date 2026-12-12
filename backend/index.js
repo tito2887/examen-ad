@@ -3,6 +3,7 @@ const cors = require('cors');
 const morgan = require('morgan');
 const knex = require('./db');
 const paisRoutes = require('./routes/pais');
+const { rutaNoEncontrada, manejarErrores } = require('./middleware/errores');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -30,6 +31,10 @@ app.get('/api/salud', async (req, res) => {
 });
 
 app.use('/api/pais', paisRoutes);
+
+// Estos dos van siempre al final
+app.use(rutaNoEncontrada);
+app.use(manejarErrores);
 
 const esperar = (ms) => new Promise((r) => setTimeout(r, ms));
 
