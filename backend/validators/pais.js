@@ -1,10 +1,11 @@
 const Joi = require('joi');
 
-// Reglas para crear o modificar un país
+// Reglas para crear o modificar un país.
+// Con label() el mensaje dice "código" con tilde, aunque el campo se llame codigo.
 const esquemaPais = Joi.object({
-  nombre: Joi.string().trim().min(2).max(100).required(),
-  codigo: Joi.string().trim().uppercase().min(2).max(10).required(),
-  capital: Joi.string().trim().max(100).allow('', null),
+  nombre: Joi.string().trim().min(2).max(100).required().label('nombre'),
+  codigo: Joi.string().trim().uppercase().min(2).max(10).required().label('código'),
+  capital: Joi.string().trim().max(100).allow('', null).label('capital'),
 });
 
 // Mensajes en español para que la vista pueda mostrarlos tal cual
